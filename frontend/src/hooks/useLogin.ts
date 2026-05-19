@@ -48,28 +48,40 @@ export function useLogin(onSuccess?: (token: string) => void): UseLoginReturn {
       return;
     }
 
+    if (senhaLimpa.length < 6) {
+      setErro('A senha deve ter no mínimo 6 caracteres.');
+      return;
+    }
+
     setCarregando(true);
     setErro('');
 
-    try {
-      const resposta = await fetch('http://localhost:3000/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailLimpo, password: senhaLimpa }),
-      });
+    // ⚠️  MODO DE TESTE — remove esse bloco quando o backend estiver pronto
+    // Qualquer e-mail/senha válidos passam direto
+    await new Promise((resolve) => setTimeout(resolve, 800)); // simula delay de rede
+    setCarregando(false);
+    onSuccess?.('token-de-teste');
+    return;
+    // ── fim do bloco de teste ──────────────────────────────────────────────
 
-      const dados = await resposta.json();
-
-      if (dados.sucesso) {
-        onSuccess?.(dados.dados.token);
-      } else {
-        setErro(dados.mensagem || 'E-mail ou senha incorretos.');
-      }
-    } catch {
-      setErro('Não foi possível conectar ao servidor.');
-    } finally {
-      setCarregando(false);
-    }
+    // 🔒 Código real (descomente quando o backend estiver pronto):
+    // try {
+    //   const resposta = await fetch('http://localhost:3000/auth/login', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ email: emailLimpo, password: senhaLimpa }),
+    //   });
+    //   const dados = await resposta.json();
+    //   if (dados.sucesso) {
+    //     onSuccess?.(dados.dados.token);
+    //   } else {
+    //     setErro(dados.mensagem || 'E-mail ou senha incorretos.');
+    //   }
+    // } catch {
+    //   setErro('Não foi possível conectar ao servidor.');
+    // } finally {
+    //   setCarregando(false);
+    // }
   };
 
   return {

@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import MeusRobosScreen from "../views/screens/MeusRobosScreen";
 import DashboardScreen from "../views/screens/DashboardScreen";
 import AlertsScreen from "../views/screens/AlertsScreen";
+import HistoricoScreen from "../views/screens/HistoricoScreen";
 
 const Tab = createBottomTabNavigator();
 
@@ -27,21 +28,21 @@ export default function TabNavigator() {
         tabBarIcon: ({ color, size }) => {
           let icon = "ellipse";
 
-          if (route.name === "Início") icon = "home-outline";
-          if (route.name === "Alertas") icon = "notifications-outline";
-          if (route.name === "Robôs") icon = "hardware-chip-outline";
-          if (route.name === "Ajustes") icon = "settings-outline";
-          if (route.name === "Perfil") icon = "person-outline";
+          if (route.name === "Início")    icon = "home-outline";
+          if (route.name === "Alertas")   icon = "notifications-outline";
+          if (route.name === "Histórico") icon = "time-outline";
+          if (route.name === "Robôs")     icon = "hardware-chip-outline";
+          if (route.name === "Perfil")    icon = "person-outline";
 
           return <Ionicons name={icon as any} size={size} color={color} />;
         },
       })}
     >
-      <Tab.Screen name="Início" component={DashboardScreen} />
-      <Tab.Screen name="Alertas" component={AlertsScreen} />
-      <Tab.Screen name="Robôs" component={MeusRobosScreen} />
-      <Tab.Screen name="Ajustes" children={() => <Placeholder title="Ajustes" />} />
-      <Tab.Screen name="Perfil" children={() => <Placeholder title="Perfil" />} />
+      <Tab.Screen name="Início"    component={DashboardScreen} />
+      <Tab.Screen name="Alertas"   component={AlertsScreen} />
+      <Tab.Screen name="Histórico" component={HistoricoScreen} />
+      <Tab.Screen name="Robôs"     component={MeusRobosScreen} />
+      <Tab.Screen name="Perfil"    children={() => <Placeholder title="Perfil" />} />
     </Tab.Navigator>
   );
 }

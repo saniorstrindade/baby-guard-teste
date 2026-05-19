@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../../styles/globalStyles';
+import { COLORS } from '../../shared/styles/globalStyles'; // ✅ CORRIGIDO: era '../../styles/globalStyles'
 import { useLogin } from '../../hooks/useLogin';
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../../App";
@@ -205,7 +205,7 @@ const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
           <TouchableOpacity
             activeOpacity={0.7}
-            onPress={() => navigation.navigate("Register") }
+            onPress={() => navigation.navigate("Register")}
           >
             <Text style={styles.textoCriarConta}>
               Cadastre-se
